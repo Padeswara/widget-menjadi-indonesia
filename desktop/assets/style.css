@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+}
+
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 444px 526px;
+  width: 970px;
+  height: 250px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e5d6bd;
+  color: #000;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.banner::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: url("img/bg.png") center / 970px 250px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.banner__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding-top: 24px;
+}
+
+.banner__campaign-logo,
+.banner__publisher-logo {
+  position: absolute;
+  display: block;
+}
+
+.banner__campaign-logo {
+  top: 16px;
+  left: 21px;
+}
+
+.banner__publisher-logo {
+  top: 21px;
+  right: 23px;
+}
+
+.banner__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19px;
+  width: 316px;
+  text-align: center;
+}
+
+.banner__message h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.banner__cta {
+  padding: 4px 24px;
+  border-radius: 48px;
+  background: #804639;
+  box-shadow: 0 4px 2.6px rgb(0 0 0 / 27%);
+  color: #fff7e7;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 35px;
+  text-decoration: none;
+}
+
+.banner__cta:hover {
+  background: #6e392d;
+}
+
+.banner__cta:focus-visible {
+  outline: 2px solid #1b1464;
+  outline-offset: 3px;
+}
+
+.banner__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .banner__video {
+    pointer-events: none;
+  }
+}

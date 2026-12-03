@@ -1,0 +1,129 @@
+body {
+  margin: 0;
+}
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  width: 320px;
+  height: 150px;
+  overflow: hidden;
+  background: #000;
+  color: #000;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.banner::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: url("img/bg.png") center / 320px 150px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.banner__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(200px * 16 / 9);
+  height: 200px;
+  border: 0;
+  transform: scale(.75);
+  transform-origin: top left;
+}
+
+.banner__panel {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 0 214px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.banner__details {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 27px 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.banner__details img {
+  display: block;
+  object-fit: contain;
+}
+
+.banner__campaign-logo {
+  width: 45px;
+  height: 16px;
+}
+
+.banner__publisher-logo {
+  width: 42px;
+  height: 8px;
+}
+
+.banner__title {
+  width: 65.625px;
+  font-size: 9.955px;
+  font-weight: 700;
+  line-height: 10.889px;
+  text-align: center;
+}
+
+.banner__details[aria-expanded="true"] {
+  gap: 8px;
+  padding: 41px 10px 0 0;
+}
+
+.banner__details[aria-expanded="true"] .banner__campaign-logo {
+  width: 55px;
+  height: 19px;
+}
+
+.banner__details[aria-expanded="true"] .banner__publisher-logo {
+  width: 52px;
+  height: 10px;
+}
+
+.banner__details[aria-expanded="true"] .banner__title {
+  display: none;
+}
+
+.banner__cta {
+  position: absolute;
+  z-index: 1;
+  top: 86px;
+  left: 4px;
+  padding: 1.727px 10.361px;
+  border-radius: 21px;
+  background: #804639;
+  box-shadow: 0 1.727px 1.12px rgb(0 0 0 / 27%);
+  color: #fff7e7;
+  font-size: 8.634px;
+  font-weight: 800;
+  line-height: 15.11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.banner__details:focus-visible,
+.banner__cta:focus-visible {
+  outline: 2px solid #1b1464;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .banner__video {
+    pointer-events: none;
+  }
+}
